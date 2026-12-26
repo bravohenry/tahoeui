@@ -3,7 +3,7 @@
 <p align="center">One React interface for people and agents.</p>
 
 <p align="center">
-  <a href="#ask-your-agent">Prompt</a> ·
+  <a href="#build-with-tahoe-ui">Prompt</a> ·
   <a href="#install">Install</a> ·
   <a href="https://www.z1han.com/tahoeui/board">Demo</a> ·
   <a href="https://www.z1han.com/tahoeui">Docs</a>
@@ -15,13 +15,20 @@
   </a>
 </p>
 
-## Ask your agent
+## Build with Tahoe UI
 
-> Add a **4 weeks / 12 weeks** switch to my dashboard using Tahoe UI. Keep the chart and the agent connected to the same date range.
->
-> If Tahoe UI is missing, run `npx tahoeui init` and follow the setup instructions. Set `data-accent="lake"` on the `.tahoeui` root. Run `npx tahoeui list`, then use `npx tahoeui add` to install only what you need. Read the installed TypeScript props before wiring up the controls.
->
-> Check that switching the range updates the chart without resetting my channel filters.
+Add this to your coding agent’s prompt:
+
+```text
+Build the interface with Tahoe UI.
+
+If Tahoe UI isn’t set up, run `npx tahoeui init` and follow its instructions.
+Wrap the app in <TahoeProvider> and set data-accent="lake" on the .tahoeui root.
+
+Run `npx tahoeui list` to find components for the task.
+Use `npx tahoeui add <name>` to install what you need.
+Read the installed props and compose existing components before writing custom UI.
+```
 
 ## Try the handoff
 
