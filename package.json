@@ -1,0 +1,14 @@
+{
+  "name": "tahoeui",
+  "version": "0.1.0",
+  "description": "A next-generation design system for humans and Agents working together.",
+  "homepage": "https://www.z1han.com/tahoeui",
+  "repository": "github:bravohenry/tahoeui",
+  "author": "Zihan Huang (https://www.z1han.com)",
+  "license": "MIT",
+  "type": "module",
+  "bin": { "tahoeui": "tahoeui.mjs" },
+  "engines": { "node": ">=20.11" },
+  "files": ["tahoeui.mjs", "system.json", "source", "NOTICE.md"],
+  "scripts": { "test": "node --test package.test.mjs" }
+}

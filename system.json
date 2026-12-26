@@ -1,0 +1,485 @@
+{
+  "items": {
+    "theme": {
+      "description": "The tokens, the scoped base styles and the Tailwind entry.",
+      "packages": [
+        "tailwindcss@^4.3.0"
+      ],
+      "files": [
+        "tokens.css",
+        "base.css",
+        "vendor.css",
+        "glow.css",
+        "light.css",
+        "styles.css"
+      ]
+    },
+    "core": {
+      "description": "The shared system: size, shape and surface contexts, springs, popup choreography, icon slots, Fluid Hover.",
+      "packages": [
+        "clsx@^2.1.1",
+        "tailwind-merge@^3.6.0",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "theme"
+      ],
+      "files": [
+        "lib/utils.ts",
+        "lib/springs.ts",
+        "lib/light.tsx",
+        "lib/omit.ts",
+        "lib/font-weight.ts",
+        "lib/type-scale.ts",
+        "lib/size-context.tsx",
+        "lib/shape-context.tsx",
+        "lib/surface-context.tsx",
+        "lib/surface-classes.ts",
+        "lib/elevated.tsx",
+        "lib/popup.ts",
+        "lib/key-cap.tsx",
+        "lib/icons.tsx",
+        "lib/icon-context.tsx",
+        "lib/fluid-provider.tsx",
+        "hooks/use-fluid-hover.ts",
+        "hooks/use-keyboard-nav-gate.ts",
+        "hooks/use-merge-split.tsx",
+        "hooks/use-touch-primary.tsx",
+        "system/portal.tsx",
+        "ui/fluid-hover-highlight.tsx",
+        "NOTICE.md"
+      ]
+    },
+    "scroll-area": {
+      "component": true,
+      "description": "A scroll container with a hover-revealed thumb and edge fades; native momentum on touch.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/scroll-area.tsx"
+      ]
+    },
+    "tooltip": {
+      "component": true,
+      "description": "A label for an icon-only control, on one shared clock.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/tooltip.tsx"
+      ]
+    },
+    "provider": {
+      "description": "TahoeProvider and TahoeRegion: motion, shape, size and icon defaults, and one clock for tooltips.",
+      "needs": [
+        "core",
+        "tooltip"
+      ],
+      "files": [
+        "system/provider.tsx"
+      ]
+    },
+    "button": {
+      "component": true,
+      "description": "Primary and destructive glow, solid ink, secondary, tertiary and ghost; smooth large corners, sizes from context, icon slots and a loading state.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "class-variance-authority@^0.7.1"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/button.tsx"
+      ]
+    },
+    "dropdown": {
+      "component": true,
+      "description": "A menu with a gliding hover, checkable rows, search and submenus.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "scroll-area"
+      ],
+      "files": [
+        "ui/dropdown.tsx",
+        "ui/menu-item.tsx",
+        "ui/dropdown-search.tsx",
+        "ui/dropdown-sub.tsx"
+      ]
+    },
+    "select": {
+      "component": true,
+      "description": "A trigger and a list with a gliding hover; groups, labels and separators.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "needs": [
+        "core",
+        "scroll-area"
+      ],
+      "files": [
+        "ui/select.tsx"
+      ]
+    },
+    "dialog": {
+      "component": true,
+      "description": "A modal panel on a scrim, with a title, description, body and actions.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "button"
+      ],
+      "files": [
+        "ui/dialog.tsx"
+      ]
+    },
+    "tabs": {
+      "component": true,
+      "description": "A row of views with a gliding highlight; icons, and labels that show only on the tab in use.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/tabs.tsx"
+      ]
+    },
+    "combobox": {
+      "component": true,
+      "description": "A field that filters a list as you type, for one value or several as chips, with a row that creates what is missing.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0",
+        "class-variance-authority@^0.7.1"
+      ],
+      "needs": [
+        "core",
+        "scroll-area"
+      ],
+      "files": [
+        "ui/combobox.tsx"
+      ]
+    },
+    "popover": {
+      "component": true,
+      "description": "A small panel beside the control that opened it.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/popover.tsx"
+      ]
+    },
+    "toast": {
+      "component": true,
+      "description": "News that appears and leaves by itself, with one action, stacked behind the newest.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "button",
+        "icon-swap"
+      ],
+      "files": [
+        "ui/toast.tsx",
+        "ui/toast-card.tsx",
+        "ui/toast.css",
+        "lib/toast.ts"
+      ]
+    },
+    "input": {
+      "component": true,
+      "description": "A single-line field: icons, a clear button, errors, and sizes from context.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/input.tsx"
+      ]
+    },
+    "textarea": {
+      "component": true,
+      "description": "A multi-line field with the same border, errors and sizes as Input.",
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/textarea.tsx"
+      ]
+    },
+    "field": {
+      "component": true,
+      "description": "A label, a description and an error around one input, with their ids wired.",
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/field.tsx"
+      ]
+    },
+    "input-group": {
+      "component": true,
+      "description": "Labelled fields stacked in one group, each with a leading icon and its own error.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/input-group.tsx"
+      ]
+    },
+    "input-copy": {
+      "component": true,
+      "description": "A read-only value with one-click copy.",
+      "packages": [
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "tooltip"
+      ],
+      "files": [
+        "ui/input-copy.tsx"
+      ]
+    },
+    "checkbox": {
+      "component": true,
+      "description": "A single checkbox whose tick draws in; invalid and disabled states.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/checkbox.tsx"
+      ]
+    },
+    "checkbox-group": {
+      "component": true,
+      "description": "A list of checkboxes where neighbouring ticks share one fill.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/checkbox-group.tsx"
+      ]
+    },
+    "radio-group": {
+      "component": true,
+      "description": "One choice from a list, with a gliding highlight.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/radio-group.tsx"
+      ]
+    },
+    "switch": {
+      "component": true,
+      "description": "An on and off control that lights with the accent.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/switch.tsx"
+      ]
+    },
+    "slider": {
+      "component": true,
+      "description": "A value along a track, with a label and its value inline.",
+      "packages": [
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "tooltip"
+      ],
+      "files": [
+        "ui/slider.tsx"
+      ]
+    },
+    "icon-swap": {
+      "description": "One icon blurring into another in the same cell. Composer, Response and Toast are built on it.",
+      "packages": [
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/icon-swap.tsx"
+      ]
+    },
+    "step": {
+      "description": "One line of an agent's work, and the light that marks the line in progress. Reasoning, ToolCall and Message are built on it.",
+      "packages": [
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core"
+      ],
+      "files": [
+        "ui/step.tsx"
+      ]
+    },
+    "conversation": {
+      "component": true,
+      "description": "The scrolling thread: a sent message glides to the top, the reply grows under it, and the view follows until you scroll away.",
+      "packages": [
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "button"
+      ],
+      "files": [
+        "ui/conversation.tsx",
+        "ui/message-scroller.tsx"
+      ]
+    },
+    "message": {
+      "component": true,
+      "description": "One useChat message, whatever its parts: text, reasoning and every state of a tool call.",
+      "packages": [
+        "ai@^7.1.20",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "button",
+        "tooltip",
+        "conversation",
+        "step",
+        "response",
+        "reasoning",
+        "tool-call"
+      ],
+      "files": [
+        "ui/message.tsx"
+      ]
+    },
+    "composer": {
+      "component": true,
+      "description": "The message field for useChat, with one button that sends or stops.",
+      "packages": [
+        "ai@^7.1.20"
+      ],
+      "needs": [
+        "core",
+        "button",
+        "icon-swap"
+      ],
+      "files": [
+        "ui/composer.tsx"
+      ]
+    },
+    "tool-call": {
+      "component": true,
+      "description": "One tool call from message.parts, in any of its seven states, with the approval card.",
+      "packages": [
+        "ai@^7.1.20",
+        "motion@^14.1.0"
+      ],
+      "needs": [
+        "core",
+        "button",
+        "step"
+      ],
+      "files": [
+        "ui/tool-call.tsx"
+      ]
+    },
+    "reasoning": {
+      "component": true,
+      "description": "The model's thinking: three moving lines while it runs, one line when it is done.",
+      "needs": [
+        "core",
+        "step",
+        "response"
+      ],
+      "files": [
+        "ui/reasoning.tsx"
+      ]
+    },
+    "response": {
+      "component": true,
+      "description": "Markdown that stays well formed while it streams.",
+      "packages": [
+        "streamdown@^2.8.4"
+      ],
+      "needs": [
+        "core",
+        "button",
+        "tooltip",
+        "icon-swap"
+      ],
+      "files": [
+        "ui/response.tsx",
+        "ui/markdown.tsx",
+        "ui/response.css"
+      ]
+    }
+  }
+}
