@@ -21,7 +21,7 @@ export { Copy } from "@invar-ui/icons/icons/copy";
 export { Search } from "@invar-ui/icons/icons/search";
 export { Pencil } from "@invar-ui/icons/icons/pencil";
 export { Link } from "@invar-ui/icons/icons/link";
-export { RotateCcw } from "@invar-ui/icons/icons/rotate-ccw";
+export { Refresh as RotateCcw } from "@invar-ui/icons/icons/refresh";
 export { ScaleUp as Scaling } from "@invar-ui/icons/icons/scale-up";
 export { Pipette } from "@invar-ui/icons/icons/pipette";
 export { Play } from "@invar-ui/icons/icons/play";

@@ -84,7 +84,9 @@ export function Composer({ status, onSend, onStop, blocked = false, placeholder 
         }}
         className="shrink-0"
       >
-        <IconSwap id={busy ? "stop" : "send"}>{busy ? <Square className="scale-75 fill-current" /> : <Up />}</IconSwap>
+        <IconSwap id={busy ? "stop" : "send"}>
+          {busy ? <Square size={compact ? 14 : 16} className="scale-75 fill-current" /> : <Up size={compact ? 14 : 16} />}
+        </IconSwap>
       </Button>
     </Elevated>
   );

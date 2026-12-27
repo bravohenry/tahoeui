@@ -313,9 +313,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
               </span>
             </>
           ) : isIconOnly ? (
-            <span className="[&_svg]:stroke-[1]">
-              {label}
-            </span>
+            label
           ) : (
             <>
               {LeadingIcon && (

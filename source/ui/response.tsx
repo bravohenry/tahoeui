@@ -29,7 +29,7 @@ export function CopyButton({ text, label = "Copy", className }: { text: string; 
           setCopies((count) => count + 1);
         }}
       >
-        <IconSwap id={copied ? "check" : "copy"}>{copied ? <Check /> : <Copy />}</IconSwap>
+        <IconSwap id={copied ? "check" : "copy"}>{copied ? <Check size={14} /> : <Copy size={14} />}</IconSwap>
         <span role="status" className="sr-only">
           {copied && "Copied"}
         </span>

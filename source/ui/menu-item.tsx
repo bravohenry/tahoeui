@@ -223,7 +223,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
             </span>
             <Icon
               size={sizeClasses.icon}
-              strokeWidth={checked ? 2 : 1.5}
+              strokeWidth={checked ? 4 / 3 : 1}
               className={cn(
                 "col-start-1 row-start-1 transition-[color,stroke-width] duration-80",
                 destructive

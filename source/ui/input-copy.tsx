@@ -214,7 +214,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
             transition={spring.fast}
             className="flex items-center justify-center"
           >
-            <CopyIcon size={14} strokeWidth={1.5} className="transition-[stroke-width] duration-80 group-hover:stroke-[1.333]" />
+            <CopyIcon size={14} strokeWidth={1} className="transition-[stroke-width] duration-80 group-hover:stroke-[1.333]" />
           </motion.span>
         )}
       </AnimatePresence>
@@ -314,7 +314,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
               transition={spring.fast}
             >
               <span className="flex items-center justify-center">
-                <CopyIcon size={14} strokeWidth={1.5} className="transition-[stroke-width] duration-80 group-hover:stroke-[1.333]" />
+                <CopyIcon size={14} strokeWidth={1} className="transition-[stroke-width] duration-80 group-hover:stroke-[1.333]" />
               </span>
               <span className="select-none inline-grid text-left">
                 <span className="col-start-1 row-start-1 invisible" aria-hidden="true">Copied</span>

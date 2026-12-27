@@ -151,7 +151,7 @@ function Regenerate({ onClick }: { onClick: () => void }) {
   return (
     <Tooltip content="Try again">
       <Button variant="ghost" size="icon-compact" aria-label="Try again" onClick={onClick}>
-        <Icon />
+        <Icon size={14} />
       </Button>
     </Tooltip>
   );
