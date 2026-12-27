@@ -9,6 +9,7 @@ import {
   type HTMLAttributes,
 } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { checkPath } from "../lib/icons";
 import { Checkbox as CheckboxPrimitive, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import { cn } from "../lib/utils";
 import { spring } from "../lib/springs";
@@ -312,7 +313,7 @@ const CheckboxItem = forwardRef<HTMLDivElement, CheckboxItemProps>(
                           0.08s easeOut on check, back to 0 over 0.04s
                           easeIn on uncheck. */}
                       <motion.path
-                        d="M2.75 8.5L6.25 12L13.25 4.5"
+                        d={checkPath}
                         initial={{ pathLength: 0 }}
                         animate={{
                           pathLength: 1,

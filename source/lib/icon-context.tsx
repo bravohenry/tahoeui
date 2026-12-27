@@ -3,8 +3,8 @@
 // Components never import an icon directly: they look one up by the role it
 // plays (`useIcons()["chevron-down"]`). That keeps the icon set swappable in
 // one place, so an app on another library wraps its tree in IconProvider and
-// every component follows. The default set is iconmcp's outline icons,
-// inlined in ./icons (generated, no icon package needed).
+// every component follows. The default set is Invar's outline icons,
+// re-exported by ./icons from @invar-ui/icons.
 //
 // Components read from the map rather than calling `useIcon(name)`: React
 // Compiler's lint (`react-hooks/static-components`, on in a fresh Next app)
@@ -182,7 +182,7 @@ const IconContext = createContext<Record<IconName, IconComponent> | null>(null);
 
 /**
  * Returns a single icon component for the given name.
- * Falls back to the default (iconmcp) set if no provider is present, so a
+ * Falls back to the default (Invar) set if no provider is present, so a
  * component works on its own before any IconProvider is set up.
  *
  * Fine for passing an icon on as a prop. To render it as `<Icon />`, take it
@@ -195,7 +195,7 @@ function useIcon(name: IconName): IconComponent {
 
 /**
  * Returns the full icon map.
- * Falls back to the default (iconmcp) set if no provider is present.
+ * Falls back to the default (Invar) set if no provider is present.
  */
 function useIcons(): Record<IconName, IconComponent> {
   const icons = useContext(IconContext);
@@ -204,7 +204,7 @@ function useIcons(): Record<IconName, IconComponent> {
 
 /**
  * Swap some or all icons for components from another library.
- * Names left out of `icons` keep their default (iconmcp) component, so a
+ * Names left out of `icons` keep their default (Invar) component, so a
  * partial map never leaves a component without an icon.
  *
  * Pass a stable `icons` object (module scope or memoized): an inline object

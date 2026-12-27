@@ -12,6 +12,7 @@ import {
 } from "react";
 import type { IconComponent } from "../lib/icon-context";
 import { motion, AnimatePresence } from "motion/react";
+import { checkPath } from "../lib/icons";
 import { KeyCaps } from "../lib/key-cap";
 import { cn } from "../lib/utils";
 import { fontWeights } from "../lib/font-weight";
@@ -291,7 +292,7 @@ const MenuItem = forwardRef<HTMLDivElement, MenuItemProps>(
               exit={{ opacity: 1 }}
             >
               <motion.path
-                d="M2.75 8.5L6.25 12L13.25 4.5"
+                d={checkPath}
                 initial={{ pathLength: 0 }}
                 animate={{
                   pathLength: 1,

@@ -15,6 +15,7 @@ import {
   type HTMLAttributes,
 } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { checkPath, ChevronDown } from "../lib/icons";
 import { cva, type VariantProps } from "class-variance-authority";
 import * as SelectPrimitive from "@ui-sdk/react/select";
 import type { IconComponent } from "../lib/icon-context";
@@ -310,19 +311,7 @@ const SelectTrigger = forwardRef<HTMLButtonElement, SelectTriggerProps>(
             />
           </span>
 
-          <svg
-            width={sizeClasses.icon}
-            height={sizeClasses.icon}
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={4 / 3}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="shrink-0 text-muted-foreground transition-colors duration-80 group-hover:text-foreground"
-          >
-            <path d="M12.25 5.875L8 10.125L3.75 5.875" />
-          </svg>
+          <ChevronDown size={sizeClasses.icon} className="shrink-0 text-muted-foreground transition-colors duration-80 group-hover:text-foreground" />
         </SelectPrimitive.SelectTrigger>
         {error && (
           <span id={errorId} className="text-[length:var(--fs-caption,12px)] leading-[var(--lh-caption,16px)] text-destructive pl-3">{error}</span>
@@ -698,7 +687,7 @@ const SelectItem = forwardRef<HTMLDivElement, SelectItemProps>(
                 exit={{ opacity: 1 }}
               >
                 <motion.path
-                  d="M2.75 8.5L6.25 12L13.25 4.5"
+                  d={checkPath}
                   initial={{ pathLength: 0 }}
                   animate={{
                     pathLength: 1,

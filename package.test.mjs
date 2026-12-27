@@ -29,7 +29,7 @@ test("a component comes with all it builds on, and its packages", () => {
   assert.ok(!existsSync(at("src/components/tahoeui/ui/select.tsx")));
   assert.doesNotMatch(readFileSync(at("src/components/tahoeui/ui/button.tsx"), "utf8"), /Upstream:/);
   const installed = readFileSync(at("npm.log"), "utf8");
-  for (const name of ["@ui-sdk/react@", "class-variance-authority@", "tailwindcss@"]) assert.ok(installed.includes(name), name);
+  for (const name of ["@ui-sdk/react@", "@invar-ui/icons@", "class-variance-authority@", "tailwindcss@"]) assert.ok(installed.includes(name), name);
   // UI SDK is in beta: npm must not save it with a ^.
   for (const line of installed.trim().split("\n")) assert.equal(line.includes("@ui-sdk/"), line.includes("--save-exact"), line);
 });

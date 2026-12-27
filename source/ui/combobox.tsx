@@ -15,6 +15,7 @@ import {
   type InputHTMLAttributes,
 } from "react";
 import { motion, AnimatePresence, animate, useMotionValue } from "motion/react";
+import { checkPath, ChevronDown } from "../lib/icons";
 import { cva, type VariantProps } from "class-variance-authority";
 import { matchRanges } from "@ui-sdk/core/text-match";
 import * as ComboboxPrimitive from "@ui-sdk/react/combobox";
@@ -460,19 +461,7 @@ function FieldControls({
         tabIndex={-1}
         className={cn(fieldButtonClass, compact ? "size-5" : "size-6")}
       >
-        <svg
-          width={iconSize}
-          height={iconSize}
-          viewBox="0 0 16 16"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={4 / 3}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          className="transition-colors duration-80"
-        >
-          <path d="M12.25 5.875L8 10.125L3.75 5.875" />
-        </svg>
+        <ChevronDown size={iconSize} className="transition-colors duration-80" />
       </ComboboxPrimitive.ComboboxTrigger>
     </>
   );
@@ -1192,7 +1181,7 @@ const ComboboxItem = memo(forwardRef<HTMLDivElement, ComboboxItemProps>(
                 exit={{ opacity: 1 }}
               >
                 <motion.path
-                  d="M2.75 8.5L6.25 12L13.25 4.5"
+                  d={checkPath}
                   initial={{ pathLength: 0 }}
                   animate={{
                     pathLength: 1,

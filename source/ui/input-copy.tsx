@@ -1,6 +1,7 @@
 "use client";
 import { forwardRef, useState, useCallback, useRef, useEffect, useId, type HTMLAttributes } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import { checkPath, closePath } from "../lib/icons";
 import { cn } from "../lib/utils";
 import { useIcons } from "../lib/icon-context";
 import { fontWeights } from "../lib/font-weight";
@@ -167,7 +168,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
               strokeLinejoin="round"
             >
               <motion.path
-                d="M3.75 3.75L12.25 12.25M12.25 3.75L3.75 12.25"
+                d={closePath}
                 initial={{ pathLength: 0 }}
                 animate={{
                   pathLength: 1,
@@ -195,7 +196,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
               strokeLinejoin="round"
             >
               <motion.path
-                d="M2.75 8.5L6.25 12L13.25 4.5"
+                d={checkPath}
                 initial={{ pathLength: 0 }}
                 animate={{
                   pathLength: 1,
@@ -251,7 +252,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
                   strokeLinejoin="round"
                 >
                   <motion.path
-                    d="M3.75 3.75L12.25 12.25M12.25 3.75L3.75 12.25"
+                    d={closePath}
                     initial={{ pathLength: 0 }}
                     animate={{
                       pathLength: 1,
@@ -289,7 +290,7 @@ const InputCopy = forwardRef<HTMLDivElement, InputCopyProps>(
                   strokeLinejoin="round"
                 >
                   <motion.path
-                    d="M2.75 8.5L6.25 12L13.25 4.5"
+                    d={checkPath}
                     initial={{ pathLength: 0 }}
                     animate={{
                       pathLength: 1,

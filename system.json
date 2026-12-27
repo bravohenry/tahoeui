@@ -17,6 +17,7 @@
     "core": {
       "description": "The shared system: size, shape and surface contexts, springs, popup choreography, icon slots, Fluid Hover.",
       "packages": [
+        "@invar-ui/icons@^0.1.4",
         "clsx@^2.1.1",
         "tailwind-merge@^3.6.0",
         "motion@^14.1.0"

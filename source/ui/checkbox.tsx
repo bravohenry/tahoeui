@@ -2,6 +2,7 @@
 import { forwardRef, useState, type ComponentProps } from "react";
 import { Checkbox as CheckboxPrimitive, CheckboxIndicator } from "@ui-sdk/react/checkbox";
 import { AnimatePresence, motion } from "motion/react";
+import { checkPath, minusPath } from "../lib/icons";
 import { cn } from "../lib/utils";
 import { omit } from "../lib/omit";
 import { useSize, type SizeVariant } from "../lib/size-context";
@@ -126,7 +127,7 @@ const Checkbox = forwardRef<HTMLButtonElement, CheckboxProps>(
                         easeOut, back to 0 over 0.04s easeIn. */}
                     <motion.path
                       key={glyph}
-                      d={glyph === "dash" ? "M4 8H12" : "M2.75 8.5L6.25 12L13.25 4.5"}
+                      d={glyph === "dash" ? minusPath : checkPath}
                       initial={{ pathLength: 0 }}
                       animate={{ pathLength: 1, transition: { duration: 0.08, ease: "easeOut" } }}
                       exit={{ pathLength: 0, transition: { duration: 0.04, ease: "easeIn" } }}

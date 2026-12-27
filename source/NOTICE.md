@@ -5,7 +5,7 @@ Tahoe UI includes code and artwork from these MIT-licensed projects:
 - [Fluid Functionalism](https://github.com/mickadesign/fluid-functionalism): controls, hooks and shared utilities.
 - [Lime](https://github.com/arla6ka/design.how): glow styles.
 - [Lina](https://github.com/SameerJS6/lina): scroll area and primary touch detection.
-- [IconMCP](https://iconmcp.com/licence): outline icons.
+- [Invar Icons](https://github.com/AFK-surf/invar-ui/tree/main/packages/invar_icons): outline icons.
 
 ---
 
@@ -65,11 +65,11 @@ MIT License (Lina)
 
 Copyright (c) 2025 Sameer Singh
 
-MIT License (IconMCP)
+MIT License (Invar Icons)
 
-Copyright (c) 2026 UI8
+Copyright (c) 2026 AFK-surf contributors
 
-The following terms apply to Lime, Lina and IconMCP:
+The following terms apply to Lime, Lina and Invar Icons:
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
