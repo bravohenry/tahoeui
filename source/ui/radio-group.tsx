@@ -18,6 +18,7 @@ import { cn } from "../lib/utils";
 import { spring } from "../lib/springs";
 import { fontWeights } from "../lib/font-weight";
 import { useFluidHover, useRegisterFluidHoverItem } from "../hooks/use-fluid-hover";
+import { useTouchPrimary } from "../hooks/use-touch-primary";
 import { useShape } from "../lib/shape-context";
 import { SizeProvider, useSize, type SizeVariant } from "../lib/size-context";
 import { FluidHoverHighlight } from "./fluid-hover-highlight";
@@ -70,8 +71,8 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
       .map((child) => child.props as { value?: string; index?: number; selected?: boolean });
     const rowKeys = rows.map((row, i) => row.value ?? String(row.index ?? i));
     const hover = useFluidHover(containerRef);
+    const touch = useTouchPrimary();
     const {
-      activeIndex,
       setActiveIndex,
       itemRects,
       handlers,
@@ -162,7 +163,9 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
         {/* Hover background */}
         <FluidHoverHighlight
           hover={hover}
+          hidden={touch}
           className={shape.bg}
+          transition={spring.fast.exit}
         />
 
         {/* Focus ring */}
@@ -197,7 +200,7 @@ const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(
       <RadioGroupContext.Provider
         value={{
           registerItem,
-          activeIndex,
+          activeIndex: touch ? focusedIndex : hover.activeIndex,
           selectedIndex: resolvedSelectedIndex >= 0 ? resolvedSelectedIndex : null,
           selectedValue: value,
           onValueChange,

@@ -16,6 +16,7 @@ import { spring } from "../lib/springs";
 import { omit } from "../lib/omit";
 import { fontWeights } from "../lib/font-weight";
 import { useFluidHover, useRegisterFluidHoverItem } from "../hooks/use-fluid-hover";
+import { useTouchPrimary } from "../hooks/use-touch-primary";
 import {
   useMergeSplitBlocks,
   useSelectionRuns,
@@ -66,8 +67,8 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
     const containerRef = useRef<HTMLDivElement>(null);
 
     const hover = useFluidHover(containerRef);
+    const touch = useTouchPrimary();
     const {
-      activeIndex,
       setActiveIndex,
       itemRects,
       handlers,
@@ -92,7 +93,7 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
     const blocks = useMergeSplitBlocks(checkedGroups, itemRects, shape.mergedRadius);
 
     const group = (
-      <CheckboxGroupContext.Provider value={{ registerItem, activeIndex }}>
+      <CheckboxGroupContext.Provider value={{ registerItem, activeIndex: touch ? focusedIndex : hover.activeIndex }}>
         <div
           ref={(node) => {
             (containerRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
@@ -164,7 +165,9 @@ const CheckboxGroup = forwardRef<HTMLDivElement, CheckboxGroupProps>(
           {/* Hover background */}
           <FluidHoverHighlight
             hover={hover}
+            hidden={touch}
             className={shape.bg}
+            transition={spring.fast.exit}
           />
 
           {/* Focus ring */}

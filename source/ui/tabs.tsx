@@ -20,6 +20,8 @@ import { fontWeights } from "../lib/font-weight";
 import { useShape } from "../lib/shape-context";
 import { SizeProvider, useSize, type SizeVariant } from "../lib/size-context";
 import { useFluidHover } from "../hooks/use-fluid-hover";
+import { useTouchPrimary } from "../hooks/use-touch-primary";
+import { FluidHoverHighlight } from "./fluid-hover-highlight";
 
 interface TabsContextValue {
   registerTab: (index: number, element: HTMLElement | null) => void;
@@ -59,7 +61,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     const shape = useShape();
 
     const {
-      activeIndex: hoveredIndex,
+      activeIndex,
       setActiveIndex: setHoveredIndex,
       itemRects: tabRects,
       handlers,
@@ -118,6 +120,7 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
     }, [handlers]);
 
     const [focusedIndex, setFocusedIndex] = useState<number | null>(null);
+    const hoveredIndex = useTouchPrimary() ? focusedIndex : activeIndex;
 
     const selectedRect = tabRects[selectedIndex];
     const hoverRect =
@@ -217,33 +220,12 @@ const Tabs = forwardRef<HTMLDivElement, TabsProps>(
               )}
 
               {/* Hover pill */}
-              <AnimatePresence>
-                {hoverRect && !isHoveringSelected && (
-                  <motion.div
-                    key={hoverRun}
-                    className={cn("absolute bg-active pointer-events-none", shape.bg)}
-                    initial={{
-                      left: hoverRect.left,
-                      width: hoverRect.width,
-                      top: hoverRect.top,
-                      height: hoverRect.height,
-                      opacity: 0,
-                    }}
-                    animate={{
-                      left: hoverRect.left,
-                      width: hoverRect.width,
-                      top: hoverRect.top,
-                      height: hoverRect.height,
-                      opacity: 0.4,
-                    }}
-                    exit={{ opacity: 0, transition: spring.fast.exit }}
-                    transition={{
-                      ...spring.fast,
-                      opacity: { duration: 0.08 },
-                    }}
-                  />
-                )}
-              </AnimatePresence>
+              <FluidHoverHighlight
+                rect={isHoveringSelected ? null : hoverRect}
+                session={hoverRun}
+                className={shape.bg}
+                transition={spring.fast.exit}
+              />
 
               {/* Focus ring */}
               <AnimatePresence>

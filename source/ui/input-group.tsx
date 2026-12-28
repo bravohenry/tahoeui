@@ -18,13 +18,14 @@ import { fontWeights } from "../lib/font-weight";
 import { useShape } from "../lib/shape-context";
 import { SizeProvider, useSize, type SizeVariant } from "../lib/size-context";
 import { useFluidHover, useRegisterFluidHoverItem } from "../hooks/use-fluid-hover";
+import { useTouchPrimary } from "../hooks/use-touch-primary";
+import { FluidHoverHighlight } from "./fluid-hover-highlight";
 
 // ---------------------------------------------------------------------------
 // InputGroup stacks labelled text fields that share one fluid hover scope.
 // Each field keeps the Select trigger's hairline: a fixed --border ring at
 // rest, the hover fill on the field under the pointer, and a darker neutral
-// ring while focused. There is no separate highlight element: each field
-// draws its own state.
+// ring while focused. Only the fill moves; labels and errors stay outside it.
 // ---------------------------------------------------------------------------
 
 interface InputGroupContextValue {
@@ -52,12 +53,14 @@ const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(
   ({ children, size, className, ...props }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
 
-    const { activeIndex, handlers, registerItem } =
-      useFluidHover(containerRef);
+    const hover = useFluidHover(containerRef, { nearest: true, gapClick: false });
+    const { activeIndex, handlers, registerItem } = hover;
+    const touch = useTouchPrimary();
+    const shape = useShape();
 
     const contextValue = useMemo(
-      () => ({ registerItem, activeIndex }),
-      [registerItem, activeIndex]
+      () => ({ registerItem, activeIndex: touch ? null : activeIndex }),
+      [registerItem, activeIndex, touch]
     );
 
     const group = (
@@ -75,9 +78,10 @@ const InputGroup = forwardRef<HTMLDivElement, InputGroupProps>(
           // hook measures items via offsetTop and compares against
           // container-relative mouse coords, so the two coordinate spaces must
           // share this origin (same as every other fluid hover consumer).
-          className={cn("relative flex flex-col gap-3 w-72 max-w-full", className)}
+          className={cn("group/fields relative isolate flex flex-col gap-3 w-72 max-w-full", className)}
           {...props}
         >
+          <FluidHoverHighlight hover={hover} hidden={touch} className={cn("-z-10 group-has-[[data-hide-fill]]/fields:invisible", shape.input)} />
           {children}
         </div>
       </InputGroupContext.Provider>
@@ -155,16 +159,11 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
       : error
         ? "ring-destructive/50"
         : "ring-border";
-    const bgClass = isActive && !isFocused && !disabled ? "bg-hover" : "bg-transparent";
 
     return (
       // Field wires the label, the error's description and aria-invalid.
       <Field
-        ref={(node) => {
-          (internalRef as React.MutableRefObject<HTMLDivElement | null>).current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) (ref as React.MutableRefObject<HTMLDivElement | null>).current = node;
-        }}
+        ref={ref}
         invalid={!!error}
         disabled={disabled}
         className={cn(
@@ -205,6 +204,8 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
 
         {/* Input container */}
         <div
+          ref={internalRef}
+          data-hide-fill={isActive && (isFocused || disabled) ? "" : undefined}
           onMouseDown={(e) => {
             // The old wrapper was one big <label>, so a click anywhere (icon,
             // padding) focused the input. Keep that, without disturbing the
@@ -217,7 +218,6 @@ const InputField = forwardRef<HTMLDivElement, InputFieldProps>(
             // Fixed height (was py-2 around the line box) so the field sits
             // exactly on the ladder's control height.
             `flex items-center ${sizeClasses.gap} ${shape.input} ${sizeClasses.px} ${sizeClasses.control} ring-1 ring-inset transition-[color,background-color,border-radius,box-shadow] duration-80`,
-            bgClass,
             ringClass
           )}
         >
