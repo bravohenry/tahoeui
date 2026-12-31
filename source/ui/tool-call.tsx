@@ -62,8 +62,7 @@ export function toolState(part: ToolPart, active: boolean, view?: AnyToolView): 
     case "output-available":
       return part.preliminary && active ? "running" : "done";
     case "input-available":
-      if (view?.waiting) return "waiting";
-    // falls through
+      return view?.waiting ? "waiting" : active ? "running" : "stopped";
     case "input-streaming":
       return active ? "running" : "stopped";
   }
