@@ -171,12 +171,13 @@ export function Pending() {
 interface ReplyErrorProps {
   /** Pass useChat's regenerate. */
   onRetry: () => void;
+  retryLabel?: string;
   /** What went wrong, in words for the reader. useChat's error.message can hold server details. */
   children?: ReactNode;
 }
 
 /** For status "error": what arrived stays on screen, and this follows it. */
-export function ReplyError({ onRetry, children = "The reply was cut off." }: ReplyErrorProps) {
+export function ReplyError({ onRetry, retryLabel = "Try again", children = "The reply was cut off." }: ReplyErrorProps) {
   const { "circle-alert": Icon } = useIcons();
   return (
     <div role="alert" className="flex min-h-7 items-center gap-2 text-body">
@@ -185,7 +186,7 @@ export function ReplyError({ onRetry, children = "The reply was cut off." }: Rep
       </span>
       <span>{children}</span>
       <Button variant="secondary" size="compact" className="ml-2" onClick={onRetry}>
-        Try again
+        {retryLabel}
       </Button>
     </div>
   );

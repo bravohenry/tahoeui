@@ -53,7 +53,7 @@
     },
     "scroll-area": {
       "component": true,
-      "description": "A scroll container with a hover-revealed thumb and edge fades; native momentum on touch.",
+      "description": "A scroll container with a hover-revealed thumb; native momentum on touch. For edge fades, set viewportClassName to scroll-fade, or to scroll-fade-x if it scrolls sideways.",
       "packages": [
         "@ui-sdk/react@0.1.0-beta.26",
         "@ui-sdk/core@0.1.0-beta.26"

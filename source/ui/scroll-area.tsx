@@ -24,6 +24,8 @@ const ScrollAreaContext = createContext<boolean>(false);
 type Orientation = "vertical" | "horizontal" | "both";
 
 interface ScrollAreaProps extends ComponentPropsWithoutRef<"div"> {
+  /** Classes for the scrolling element. `scroll-fade` fades the top and bottom edges while there is
+   *  more to show, `scroll-fade-x` the left and right. */
   viewportClassName?: string;
   /** Which axes get scrollbars. Defaults to `"vertical"`. */
   orientation?: Orientation;
