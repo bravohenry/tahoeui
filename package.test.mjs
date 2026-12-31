@@ -73,3 +73,26 @@ test("a failed package install is reported as a failure", () => {
   writeFileSync(at("bin/npm"), "#!/bin/sh\nexit 1\n");
   assert.equal(tahoeui("add", "button").status, 1);
 });
+
+test("tool-call's state switch returns from every case instead of falling through", () => {
+  mkdirSync(at("src/app"), { recursive: true });
+  assert.equal(tahoeui("add", "tool-call").status, 0);
+  const source = readFileSync(at("src/components/tahoeui/ui/tool-call.tsx"), "utf8");
+  const start = source.indexOf("export function toolState(");
+  assert.notEqual(start, -1, "toolState is in ui/tool-call.tsx");
+  const body = source.slice(start, source.indexOf("\n}\n", start));
+  const switchBody = body.slice(body.indexOf("switch (part.state) {") + "switch (part.state) {".length, body.lastIndexOf("}"));
+  const cases = [];
+  for (const raw of switchBody.split("\n")) {
+    const line = raw.replace(/\/\/.*$/, "").trim();
+    if (!line) continue;
+    const match = line.match(/^(case\s+.+?|default)\s*:(.*)$/);
+    if (match) cases.push(match[2].trim() ? [match[2].trim()] : []);
+    else cases.at(-1).push(line);
+  }
+  assert.ok(cases.length >= 7, "toolState covers every tool state");
+  for (const [index, statements] of cases.entries()) {
+    if (!statements.length) continue;
+    assert.match(statements.at(-1), /^(return|throw)\b.*;$/, `case ${index + 1} returns instead of falling through to the next case`);
+  }
+});
