@@ -56,7 +56,7 @@ npx tahoeui init
 npx tahoeui add tabs
 ```
 
-The CLI installs dependencies and copies editable source into your app. Use the paths printed by `init`.
+The CLI installs dependencies and copies editable source into your app. `init` ends by printing the changes to make in your files, for Next.js or for Vite, and the link that loads the Switzer typeface.
 
 <details>
 <summary><strong>Next.js layout</strong> · Load the theme and provider</summary>
@@ -78,6 +78,50 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   );
 }
 ```
+
+</details>
+
+<details>
+<summary><strong>Vite app</strong> · Load Tailwind, the theme and provider</summary>
+
+`init` installs Tailwind’s Vite plugin. Turn it on in `vite.config.ts`.
+
+```ts
+import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  plugins: [react(), tailwindcss()],
+});
+```
+
+In `src/main.tsx`, import the theme after your own styles and wrap the app in the provider. A new Vite app has no `@/` alias, so use relative paths here and in the React example below.
+
+```tsx
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import "./index.css";
+import "./components/tahoeui/styles.css";
+import { TahoeProvider } from "./components/tahoeui/system/provider";
+import App from "./App";
+
+createRoot(document.getElementById("root")!).render(
+  <StrictMode>
+    <TahoeProvider>
+      <App />
+    </TahoeProvider>
+  </StrictMode>,
+);
+```
+
+In `index.html`, set the scope and the accent.
+
+```html
+<body class="tahoeui" data-accent="lake">
+```
+
+The `index.css` in Vite’s template styles its demo page, and centers text in everything you add. Clear it when you start your own.
 
 </details>
 

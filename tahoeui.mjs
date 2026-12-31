@@ -73,7 +73,7 @@ function packageManager() {
   return lock ? locks[path.basename(lock)] : ["pnpm", "yarn", "bun"].includes(runner) ? runner : "npm";
 }
 
-function add(names, { dir = defaultDir() }, overwrite = false) {
+function add(names, { dir = defaultDir(), packages: more = [] }, overwrite = false) {
   const unknown = names.filter((name) => !Object.hasOwn(items, name));
   if (unknown.length) stop(`No component named ${unknown.join(", ")}. Run npx tahoeui list to see them all.`);
   if (!existsSync("package.json")) stop("There is no package.json here. Run this in your app's folder.");
@@ -98,7 +98,7 @@ function add(names, { dir = defaultDir() }, overwrite = false) {
   if (kept.length) console.log(`Left alone because they differ from this version (npx tahoeui update replaces them):\n${kept.map((file) => `  ${file}`).join("\n")}`);
 
   const project = JSON.parse(readFileSync("package.json", "utf8"));
-  const packages = [...new Set(all.flatMap((name) => items[name].packages ?? []))].filter((spec) => !isInstalled(spec, project));
+  const packages = [...new Set([...all.flatMap((name) => items[name].packages ?? []), ...more])].filter((spec) => !isInstalled(spec, project));
   if (!packages.length) return;
   const manager = packageManager();
   // npm would save an exact version with a ^, so those go in a command of their own.
@@ -114,6 +114,62 @@ function add(names, { dir = defaultDir() }, overwrite = false) {
   }
 }
 
+const FONT = "https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap";
+
+/** A Vite app that starts from its own index.html: the file the page loads, the config, and whether
+ *  Tailwind already runs in it. Any other app gives undefined. */
+function viteApp() {
+  if (!existsSync("package.json") || !existsSync("index.html")) return undefined;
+  const { dependencies, devDependencies } = JSON.parse(readFileSync("package.json", "utf8"));
+  const listed = { ...dependencies, ...devDependencies };
+  if (!listed.vite) return undefined;
+  const entry = readFileSync("index.html", "utf8").match(/\bsrc=["']\.?\/?([^"':]+\.[jt]sx)["']/)?.[1] ?? "src/main.tsx";
+  const config = ["ts", "js", "mts", "mjs"].map((type) => `vite.config.${type}`).find((file) => existsSync(file)) ?? "vite.config.ts";
+  const postcss = "@tailwindcss/postcss" in listed;
+  return { entry, config, postcss, tailwind: postcss || (existsSync(config) && readFileSync(config, "utf8").includes("@tailwindcss/vite")) };
+}
+
+/** What to change in a Vite app. A new one has no @/ alias, so the paths start from the file they go in. */
+function viteSteps({ entry, config, tailwind }, dir) {
+  const between = path.relative(path.dirname(entry), dir).split(path.sep).join("/");
+  const from = between.startsWith(".") ? between : `./${between}`;
+  return `${tailwind ? "" : `
+In ${config}, at the top and in place of react():
+
+  import tailwindcss from "@tailwindcss/vite";
+
+  react(), tailwindcss()
+`}
+In ${entry}, after your index.css, and around <App />:
+
+  import "${from}/styles.css";
+  import { TahoeProvider } from "${from}/system/provider";
+
+  <TahoeProvider>
+    <App />
+  </TahoeProvider>
+
+In index.html, in <head> and in place of <body>:
+
+  <link rel="stylesheet" href="${FONT}" />
+
+  <body class="tahoeui">`;
+}
+
+function layoutSteps(dir) {
+  const from = `@/${path.relative(dir.startsWith("src") ? "src" : ".", dir).split(path.sep).join("/")}`;
+  return `
+In your root layout, after your globals.css:
+
+  import "${from}/styles.css";
+  import { TahoeProvider } from "${from}/system/provider";
+
+  <body className="tahoeui">
+    <link rel="stylesheet" href="${FONT}" precedence="default" />
+    <TahoeProvider>{children}</TahoeProvider>
+  </body>`;
+}
+
 let parsed;
 try {
   parsed = parseArgs({ allowPositionals: true, options: { dir: { type: "string" }, help: { type: "boolean", short: "h" } } });
@@ -127,18 +183,11 @@ else if (command === "list") {
   for (const [name, item] of Object.entries(items)) if (item.component) console.log(`${name.padEnd(16)}${item.description}`);
 } else if (command === "init") {
   const dir = values.dir ?? defaultDir();
-  add(["provider"], { ...values, dir });
-  const from = `@/${path.relative(dir.startsWith("src") ? "src" : ".", dir).split(path.sep).join("/")}`;
-  console.log(`
-In your root layout, after your globals.css:
-
-  import "${from}/styles.css";
-  import { TahoeProvider } from "${from}/system/provider";
-
-  <body className="tahoeui">
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=switzer@1&display=swap" precedence="default" />
-    <TahoeProvider>{children}</TahoeProvider>
-  </body>
+  const vite = viteApp();
+  // In Vite, Tailwind runs through a plugin of the same version, which a new app does not have.
+  const plugin = items.theme.packages.find((spec) => spec.startsWith("tailwindcss@")).replace("tailwindcss", "@tailwindcss/vite");
+  add(["provider"], { dir, packages: vite && !vite.postcss ? [plugin] : [] });
+  console.log(`${vite ? viteSteps(vite, dir) : layoutSteps(dir)}
 
 The link loads Switzer, the typeface it is set in. To use another, set --tahoeui-font-sans on <html>.
 Then add components: npx tahoeui add button`);

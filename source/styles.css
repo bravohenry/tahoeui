@@ -5,7 +5,7 @@
    - No preflight. base.css resets inside the scope only.
    - Tailwind's default theme and the token mapping below are `inline reference`: utilities compile
      to literal values or to the token variables, and nothing is written to :root.
-   - Utilities are generated only from the folders named by @source, nested under
+   - Utilities are generated for the classes in every file of your app, nested under
      :where(.tahoeui, [data-system="tahoeui"]), so none of them reaches markup outside the scope.
    - Utilities are unlayered: a layered utility would lose to a host's own unlayered rules. */
 
@@ -17,10 +17,11 @@
 @import "./light.css";
 
 :where(.tahoeui, [data-system="tahoeui"]) {
-  @tailwind utilities source(none);
+  @tailwind utilities;
 }
 
-/* tahoeui's own folder, plus the usual app folders two levels up. */
+/* Tailwind finds the files of the app it runs in by itself. These name tahoeui's own folder and the
+   ones beside it, for when they sit outside that app, as in a shared package. */
 @source "./";
 @source "../../app";
 @source "../../src";

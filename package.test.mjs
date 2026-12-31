@@ -8,6 +8,10 @@ import { afterEach, beforeEach, test } from "node:test";
 // The temporary app records npm arguments without installing packages.
 let app;
 const at = (file) => path.join(app, file);
+const write = (file, text) => {
+  mkdirSync(path.dirname(at(file)), { recursive: true });
+  writeFileSync(at(file), text);
+};
 const tahoeui = (...args) =>
   spawnSync(process.execPath, [path.join(import.meta.dirname, "tahoeui.mjs"), ...args], {
     cwd: app, encoding: "utf8", env: { PATH: `${at("bin")}:/usr/bin:/bin` },
@@ -60,6 +64,35 @@ test("a package the project has is left alone, one that is too old is not", () =
   tahoeui("add", "button");
   const names = readFileSync(at("npm.log"), "utf8").trim().split(/\s+/).filter((word) => word.includes("@")).map((spec) => spec.replace(/@[^@]*$/, ""));
   assert.deepEqual(names.filter((name) => name in have).sort(), ["class-variance-authority", "motion"]);
+});
+
+const vite = (config) => {
+  write("package.json", JSON.stringify({ devDependencies: { vite: "^8.0.0" } }));
+  write("index.html", `<body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body>`);
+  write("vite.config.ts", config);
+  write("src/main.tsx", "");
+};
+
+test("in a new Vite app, init installs Tailwind's plugin and prints steps that need no @/ alias", () => {
+  vite("export default { plugins: [react()] };");
+  const { stdout } = tahoeui("init");
+  for (const line of ["In vite.config.ts", 'import tailwindcss from "@tailwindcss/vite";', "In src/main.tsx", 'import "./components/tahoeui/styles.css";', 'import { TahoeProvider } from "./components/tahoeui/system/provider";', '<body class="tahoeui">']) assert.ok(stdout.includes(line), line);
+  assert.ok(!stdout.includes("@/"));
+  assert.match(readFileSync(at("npm.log"), "utf8"), /@tailwindcss\/vite@/);
+});
+
+test("in a Vite app that runs Tailwind already, init leaves the config alone", () => {
+  vite(`import tailwindcss from "@tailwindcss/vite"; export default { plugins: [react(), tailwindcss()] };`);
+  const { stdout } = tahoeui("init");
+  assert.ok(!stdout.includes("vite.config"));
+  assert.ok(stdout.includes("In src/main.tsx"));
+});
+
+test("in a Next.js app, init prints the root layout", () => {
+  mkdirSync(at("app"));
+  const { stdout } = tahoeui("init");
+  for (const line of ["In your root layout", 'import "@/components/tahoeui/styles.css";', '<body className="tahoeui">']) assert.ok(stdout.includes(line), line);
+  assert.doesNotMatch(readFileSync(at("npm.log"), "utf8"), /@tailwindcss\/vite@/);
 });
 
 test("a wrong name says so and writes nothing", () => {
